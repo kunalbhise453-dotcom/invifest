@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-playfair);
+  --font-marathi: var(--font-marathi);
+  --font-sans: var(--font-playfair);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-sm: calc(var(--radius) - 8px);
+}
+
+:root {
+  /* Cream / ivory base */
+  --background: oklch(0.97 0.015 75);
+  --foreground: oklch(0.28 0.06 30);
+
+  --card: oklch(0.99 0.008 80);
+  --card-foreground: oklch(0.28 0.06 30);
+
+  /* Deep maroon */
+  --primary: oklch(0.4 0.13 22);
+  --primary-foreground: oklch(0.98 0.01 80);
+
+  /* Marigold gold */
+  --accent: oklch(0.72 0.15 70);
+  --accent-foreground: oklch(0.28 0.08 40);
+
+  --muted: oklch(0.93 0.02 70);
+  --muted-foreground: oklch(0.48 0.05 40);
+
+  --border: oklch(0.86 0.04 65);
+  --ring: oklch(0.72 0.15 70);
+
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  /* Apply Devanagari font to Marathi text */
+  [lang="mr"],
+  .font-marathi {
+    font-family: var(--font-marathi), serif;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
